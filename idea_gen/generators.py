@@ -27,6 +27,7 @@ import urllib.request
 
 from .dedup import DedupMemory, KilledList
 from .evaluator import evaluate
+from .llm_parse import parse_pipe_candidates as parse_llm_lines
 from .models import Candidate, render_template
 
 ANGLES = [
@@ -147,24 +148,23 @@ def llm_candidates(backend: str, template: str, session: int, domain: str,
         text = "".join(b.get("text", "") for b in data.get("content", []))
     else:
         text = data["choices"][0]["message"]["content"]
-    return parse_pipe_candidates(text, template, session)
-
-
-def parse_pipe_candidates(text: str, method: str, session: int) -> list[Candidate]:
-    out = []
-    for line in text.splitlines():
-        if line.count("|") < 6:
-            continue
-        parts = [p.strip() for p in line.split("|")]
-        try:
-            out.append(Candidate(name=parts[0], payer=parts[1], decision=parts[2],
-                                 price_per_month=float(parts[3]) if parts[3] else None,
-                                 buyers=int(parts[4]) if parts[4] else None,
-                                 mechanism=parts[5], payer_decision=parts[6],
-                                 method=method, session=session))
-        except (ValueError, IndexError):
-            continue
-    return out
+    rows, dropped = parse_llm_lines(text)
+    for reason in dropped:
+        print(f"[llm_parse] dropped {reason}")
+    return [
+        Candidate(
+            name=r["name"],
+            payer=r["payer"],
+            decision=r["decision"],
+            price_per_month=r["price_per_month"],
+            buyers=r["buyers"],
+            mechanism=r["mechanism"],
+            payer_decision=r["payer_decision"],
+            method=template,
+            session=session,
+        )
+        for r in rows
+    ]
 
 
 def elo_tournament(cands: list[Candidate], results: dict, k: int = 32,

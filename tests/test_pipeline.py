@@ -9,7 +9,9 @@ from idea_gen.config import load_config
 from idea_gen.dedup import DedupMemory, KilledList, tfidf_cosine
 from idea_gen.evaluator import evaluate
 from idea_gen.generators import cross_breed, elo_tournament
+from idea_gen.llm_parse import parse_pipe_candidates
 from idea_gen.models import Candidate
+from idea_gen.verification import patent_prior_art_lookup, unit_economics, PrepayTracker
 
 
 def test_dedup_exact_and_cosine():
@@ -60,6 +62,33 @@ def test_killed_list_blocks():
     assert entry is not None, "known survivor/killed entry must match"
     entry, _ = kl.match("taco truck loyalty program")
     assert entry is None
+
+
+def test_llm_parse_strict():
+    text = """\
+# header ignored
+Good | small districts | file on time | 500 | 1200 | record_custody_seat | pass_audit
+too | few | pipes
+Bad | x | y | free | 10 | m | n
+Partial | a | b | 50 | | mechanism | axis
+Extra | a | b | 50 | 10 | m | n | trailing
+"""
+    rows, dropped = parse_pipe_candidates(text)
+    assert len(rows) == 1, rows
+    assert rows[0]["name"] == "Good"
+    assert rows[0]["price_per_month"] == 500.0
+    assert rows[0]["buyers"] == 1200
+    assert len(dropped) == 4, dropped
+
+
+def test_verification_stubs_not_run():
+    assert patent_prior_art_lookup("widget seal")["status"] == "not_run"
+    assert unit_economics({"price_per_month": 500, "buyers": 100})["status"] == "not_run"
+    t = PrepayTracker(os.path.join(os.path.dirname(__file__), "_prepay_test.json"))
+    t.log_outreach("idea-x", "payer", "called", prepaid=True)
+    st = t.kill_test_status("idea-x")
+    assert st["status"] == "not_run" and st["verdict"] == "not_run"
+    os.remove(t.path)
 
 
 def test_cross_breed_and_elo():
