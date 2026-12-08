@@ -1,0 +1,431 @@
+{
+ "date": "2026-12-08",
+ "brain": "cursor-builtin",
+ "spend_usd": 0,
+ "api_keys_used": false,
+ "sessions": 10,
+ "generated": 50,
+ "survivors_gate_passing": 38,
+ "verification": "not_run",
+ "killed": 12,
+ "stats": {
+  "generated": 50,
+  "deduped": 1,
+  "killed_list_blocked": 1,
+  "gate_killed": 10
+ },
+ "gate_fail_counts_first_and_additional": {
+  "incumbent_free": 2,
+  "data_access": 1,
+  "aha": 1,
+  "validation": 2,
+  "works": 7,
+  "saas_vs_consulting": 1
+ },
+ "killed_list_entries": 140,
+ "triz_cell": {
+  "improving": 4,
+  "worsening": 31,
+  "principles": [
+   15,
+   19,
+   20
+  ]
+ },
+ "qvs_dpp_shortlist": 28.83054962492224,
+ "qvs_top_k_quality": 20.810762201169748,
+ "dpp_names": [
+  "Household-goods broker complaint evidence seat",
+  "Cemetery perpetual-care trust report",
+  "RD record-debt lease-modification memo",
+  "Tow-company lien-sale notice packet",
+  "AutoTRIZ P19 periodic micro-seal instead of annual packet",
+  "SIT multiplication delivery-seal photo",
+  "Pre-need funeral trust annual report",
+  "SIT task-unification calibration-is-the-filing",
+  "Certified-lab well-sample custody for lenders",
+  "CoI mobile-home park rent registration"
+ ],
+ "survivor_names": [
+  {
+   "name": "Household-goods broker complaint evidence seat",
+   "payer": "FMCSA-licensed household-goods brokers under 20 office staff",
+   "price_per_month": 189,
+   "buyers": 1800,
+   "tam": 4082400,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "vs"
+  },
+  {
+   "name": "Small passenger vessel deficiency closeout file",
+   "payer": "owners of USCG-inspected small passenger vessels under 100 gross tons",
+   "price_per_month": 120,
+   "buyers": 2500,
+   "tam": 3600000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "vs"
+  },
+  {
+   "name": "AutoTRIZ P19 periodic micro-seal instead of annual packet",
+   "payer": "commissioned boiler inspection agencies",
+   "price_per_month": 400,
+   "buyers": 700,
+   "tam": 3360000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "autotriz"
+  },
+  {
+   "name": "WISP fabric-challenge response file",
+   "payer": "fixed-wireless ISPs filing in the FCC Broadband Data Collection",
+   "price_per_month": 250,
+   "buyers": 1600,
+   "tam": 4800000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "vs"
+  },
+  {
+   "name": "Independent dealer cash-aggregation filing seat",
+   "payer": "independent used-auto dealers who take more than $10,000 cash",
+   "price_per_month": 99,
+   "buyers": 4500,
+   "tam": 5346000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "vs_cot"
+  },
+  {
+   "name": "Master-meter gas annual report seat",
+   "payer": "apartment and campus owners who operate master-meter gas distribution",
+   "price_per_month": 80,
+   "buyers": 4000,
+   "tam": 3840000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "vs_cot"
+  },
+  {
+   "name": "Part 135 certificate medical-and-program file",
+   "payer": "on-demand air charter certificate holders with under 10 aircraft",
+   "price_per_month": 220,
+   "buyers": 1500,
+   "tam": 3960000,
+   "elo": 1500.0,
+   "novelty_flag": "likely copy of aviation drug-program administrators",
+   "method": "vs_cot"
+  },
+  {
+   "name": "Credit-union small-servicer escrow exception file",
+   "payer": "credit unions servicing under 5,000 closed-end mortgages",
+   "price_per_month": 200,
+   "buyers": 1500,
+   "tam": 3600000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "vs_cot"
+  },
+  {
+   "name": "Feed-mill veterinary-feed-directive custody",
+   "payer": "medicated-feed mills that are not owned by a national nutrition brand",
+   "price_per_month": 400,
+   "buyers": 700,
+   "tam": 3360000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "vs_cot"
+  },
+  {
+   "name": "RD custody-gap city-license versus sales-tax mismatch",
+   "payer": "specialty contractors pulling permits in three or more cities",
+   "price_per_month": 70,
+   "buyers": 6000,
+   "tam": 5040000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "rd"
+  },
+  {
+   "name": "RD record-debt lease-modification memo",
+   "payer": "controllers at private companies with 15 to 40 real-estate leases",
+   "price_per_month": 250,
+   "buyers": 2000,
+   "tam": 6000000,
+   "elo": 1500.0,
+   "novelty_flag": "direct competitor in lease accounting software",
+   "method": "rd"
+  },
+  {
+   "name": "RD regulatory-lag apprentice-ratio log",
+   "payer": "electrical contractors in states that changed journeyman-to-apprentice ratios since 2024",
+   "price_per_month": 150,
+   "buyers": 3000,
+   "tam": 5400000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "rd"
+  },
+  {
+   "name": "RD silent-penalty pawn daily police upload",
+   "payer": "independent pawn shops",
+   "price_per_month": 90,
+   "buyers": 4000,
+   "tam": 4320000,
+   "elo": 1500.0,
+   "novelty_flag": "direct competitor LeadsOnline",
+   "method": "rd"
+  },
+  {
+   "name": "SIT subtraction seal-number registration",
+   "payer": "independent grocers and fuel jobbers who own commercial scales or meters",
+   "price_per_month": 40,
+   "buyers": 12000,
+   "tam": 5760000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "sit"
+  },
+  {
+   "name": "SIT multiplication delivery-seal photo",
+   "payer": "commercial scale dealers",
+   "price_per_month": 350,
+   "buyers": 800,
+   "tam": 3360000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "sit"
+  },
+  {
+   "name": "SIT division service-company registration",
+   "payer": "weights-and-measures service companies that already visit the device",
+   "price_per_month": 300,
+   "buyers": 1500,
+   "tam": 5400000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "sit"
+  },
+  {
+   "name": "SIT task-unification calibration-is-the-filing",
+   "payer": "registered scale service agencies",
+   "price_per_month": 180,
+   "buyers": 2000,
+   "tam": 4320000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "sit"
+  },
+  {
+   "name": "SIT attribute-dependency missing-seal price",
+   "payer": "scale service agencies",
+   "price_per_month": 90,
+   "buyers": 4000,
+   "tam": 4320000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "sit"
+  },
+  {
+   "name": "AutoTRIZ P20 continuous open boiler log",
+   "payer": "small plants that own a jurisdictional boiler and are not utilities",
+   "price_per_month": 120,
+   "buyers": 3000,
+   "tam": 4320000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "autotriz"
+  },
+  {
+   "name": "AutoTRIZ P15 second buyer amusement-ride route",
+   "payer": "family entertainment centers with a state-registered amusement ride",
+   "price_per_month": 100,
+   "buyers": 3000,
+   "tam": 3600000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "autotriz"
+  },
+  {
+   "name": "AutoTRIZ P19 second job apiary halt record",
+   "payer": "migratory beekeepers who cross a state line with a load of colonies",
+   "price_per_month": 150,
+   "buyers": 1800,
+   "tam": 3240000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "autotriz"
+  },
+  {
+   "name": "Notary-journal analog for remote online notaries",
+   "payer": "independent remote-online notaries who are not employees of a platform",
+   "price_per_month": 30,
+   "buyers": 10000,
+   "tam": 3600000,
+   "elo": 1500.0,
+   "novelty_flag": "platforms may already export the journal; unverified",
+   "method": "analogical"
+  },
+  {
+   "name": "Brand-inspection analog at sale barns",
+   "payer": "livestock sale barns",
+   "price_per_month": 250,
+   "buyers": 1200,
+   "tam": 3600000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "analogical"
+  },
+  {
+   "name": "Cemetery perpetual-care trust report",
+   "payer": "independent cemeteries that must file an annual perpetual-care trust report",
+   "price_per_month": 100,
+   "buyers": 3000,
+   "tam": 3600000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "analogical"
+  },
+  {
+   "name": "County jail commissary annual report file",
+   "payer": "county auditors in counties that run their own jail commissary",
+   "price_per_month": 150,
+   "buyers": 1800,
+   "tam": 3240000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "memo"
+  },
+  {
+   "name": "Gas-station underground-tank responsibility calendar",
+   "payer": "independent gas stations that must show financial responsibility for an underground tank",
+   "price_per_month": 40,
+   "buyers": 8000,
+   "tam": 3840000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "memo"
+  },
+  {
+   "name": "Pupil-transport medical-card expiry chase",
+   "payer": "private pupil-transportation contractors",
+   "price_per_month": 200,
+   "buyers": 2000,
+   "tam": 4800000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "memo"
+  },
+  {
+   "name": "Water-well driller log submission queue",
+   "payer": "licensed water-well drillers",
+   "price_per_month": 80,
+   "buyers": 3500,
+   "tam": 3360000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "memo"
+  },
+  {
+   "name": "Pre-need funeral trust annual report",
+   "payer": "independent funeral homes that hold pre-need trust funds",
+   "price_per_month": 120,
+   "buyers": 3000,
+   "tam": 4320000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "memo"
+  },
+  {
+   "name": "CoI mobile-home park rent registration",
+   "payer": "mobile-home park owners in cities with a rent-registration ordinance",
+   "price_per_month": 150,
+   "buyers": 2000,
+   "tam": 3600000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "coi"
+  },
+  {
+   "name": "CoI liquor ownership-change refresh",
+   "payer": "independent bars and restaurants with a liquor license",
+   "price_per_month": 90,
+   "buyers": 6000,
+   "tam": 6480000,
+   "elo": 1500.0,
+   "novelty_flag": "license boutiques already file owner changes; may be a copy",
+   "method": "coi"
+  },
+  {
+   "name": "HOA master-policy wildfire schedule",
+   "payer": "HOA boards in wildland-urban interface counties whose master policy is up for non-renewal",
+   "price_per_month": 250,
+   "buyers": 4000,
+   "tam": 12000000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "multi_persona"
+  },
+  {
+   "name": "Tow-company lien-sale notice packet",
+   "payer": "independent towing companies that sell vehicles by lien",
+   "price_per_month": 75,
+   "buyers": 5000,
+   "tam": 4500000,
+   "elo": 1500.0,
+   "novelty_flag": "Towbook already sells lien-sale paperwork",
+   "method": "multi_persona"
+  },
+  {
+   "name": "County recorder pays for rejection rekey",
+   "payer": "county recorders who re-key rejected e-recordings",
+   "price_per_month": 400,
+   "buyers": 700,
+   "tam": 3360000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "provocateur"
+  },
+  {
+   "name": "Certified-lab well-sample custody for lenders",
+   "payer": "state-certified labs that run mortgage well-water tests",
+   "price_per_month": 150,
+   "buyers": 2000,
+   "tam": 3600000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "provocateur"
+  },
+  {
+   "name": "Industrial radiography source-inventory custody",
+   "payer": "independent industrial radiography firms holding NRC or agreement-state licenses",
+   "price_per_month": 350,
+   "buyers": 900,
+   "tam": 3780000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "vs"
+  },
+  {
+   "name": "Outside-CPA MSB exam workpaper seat",
+   "payer": "CPA firms that examine more than one money-services business a year",
+   "price_per_month": 800,
+   "buyers": 400,
+   "tam": 3840000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "vs"
+  },
+  {
+   "name": "AutoTRIZ P15 dynamic inspector route certificate",
+   "payer": "independent commissioned boiler inspectors",
+   "price_per_month": 220,
+   "buyers": 1500,
+   "tam": 3960000,
+   "elo": 1500.0,
+   "novelty_flag": "",
+   "method": "autotriz"
+  }
+ ]
+}
