@@ -1,0 +1,13 @@
+---
+description: Self-improve loop forbidden targets and stop rules
+globs: idea_gen/self_improve.py
+alwaysApply: false
+---
+
+# Self-improve loop
+
+- Diagnose using **only** the five taxonomy labels in `MASTER_PLAN.md` §4.2.
+- **One edit per iteration** via `propose_one_edit`.
+- **Refuse** edits targeting: `evaluator.py`, gates, `data/killed.json`, verification semantics.
+- Stop on: §1.1+§1.2 survivor, 5 iterations without score improvement, 3 same-reason kills, or forbidden edit.
+- Log every iteration to JSONL (`failure → edit → result`).

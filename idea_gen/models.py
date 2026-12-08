@@ -3,6 +3,10 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from idea_gen.schemas import GroundedClaim, VentureObjectives
 
 PROMPT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prompts")
 
@@ -30,6 +34,20 @@ class Candidate:
     kill_test: str = ""
     notes: str = ""
     elo: float = 1500.0
+    # Phase 1 genome extensions (MASTER_PLAN §5) — existing fields above are unchanged.
+    terse_render: str = ""
+    elaborated_render: str = ""
+    core_mechanism: str = ""
+    contradiction_or_inversion: str = ""
+    target_icp_and_buyer: str = ""
+    unit_economics_model: str = ""
+    claims: list[Any] = field(default_factory=list)
+    behavior_embedding: list[float] | None = None
+    cvt_cell_id: int | None = None
+    objectives: Any = None  # VentureObjectives when set via schemas
+    openskill_mu: float = 25.0
+    openskill_sigma: float = 8.333
+    conformal_exec_score: float | None = None
 
     def text(self) -> str:
         return " ".join([self.name, self.payer, self.decision, self.aha,

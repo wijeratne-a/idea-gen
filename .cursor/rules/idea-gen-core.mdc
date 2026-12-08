@@ -1,0 +1,13 @@
+---
+description: Core idea_gen package — schemas, grounding, archive stand-ins
+globs: idea_gen/**/*
+alwaysApply: false
+---
+
+# idea_gen path rules
+
+- Keep **stdlib-only** imports in modules on the default run path (`run`, `test_pipeline`, `test_phase1`).
+- Phase 2+ only: LangGraph, LiteLLM router, pymoo, Qdrant — do not add in Phase 1 PRs.
+- Extend `Candidate` in `models.py`; do not replace it with a shadow class.
+- Label stand-ins in module docstrings: `vector_store.py`, `centroids.py`, grounding without keys.
+- Grounding keys from env only; never log key material.
