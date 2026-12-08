@@ -9,6 +9,18 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["ruff>=0.8", "pyright>=1.1", "pytest>=8.0"]
 mcp = ["fastmcp>=2.0"]
+router = ["litellm>=1.0", "langgraph>=0.2"]
+mome = ["pymoo>=0.6"]
+portfolio = ["numpy>=1.26", "vendi>=0.1"]
+tournament = ["openskill>=4.0"]
+phase2 = [
+  "litellm>=1.0",
+  "langgraph>=0.2",
+  "pymoo>=0.6",
+  "numpy>=1.26",
+  "vendi>=0.1",
+  "openskill>=4.0",
+]
 
 [project.scripts]
 idea-gen = "idea_gen.__main__:main"

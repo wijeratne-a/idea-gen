@@ -25,10 +25,15 @@ import os
 import random
 import urllib.request
 
+from .bandits import DiscountedUCB, default_routing_arms, reward_from_archive
 from .dedup import DedupMemory, KilledList
 from .evaluator import evaluate
 from .llm_parse import parse_pipe_candidates as parse_llm_lines
 from .models import Candidate, render_template
+from .mome import MomeArchive, stub_objectives_from_fitness
+from .operators import OperatorContext, operator_generate
+from .router import sanitize_completion_params
+from .tournament import paired_renders, run_paired_tournament
 
 ANGLES = [
     "public registries / license lists — mandated recurring job nobody owns",
@@ -133,6 +138,7 @@ def llm_candidates(backend: str, template: str, session: int, domain: str,
     body = {"model": model,
             "messages": [{"role": "user", "content": prompt}],
             "temperature": cfg["sampler"]["temperature_tier1"]}
+    body = sanitize_completion_params(model, body)
     if backend == "anthropic":
         body = {"model": model, "max_tokens": 4000,
                 "messages": [{"role": "user", "content": prompt}]}
@@ -210,15 +216,25 @@ def run_sessions(cfg: dict, sessions: int, domain: str, backend: str,
                         cfg["dedup"]["near_duplicate_jaccard"])
     archive = MapElites(cfg["map_elites"]["mechanism_axis"],
                         cfg["map_elites"]["payer_decision_axis"])
+    mome = MomeArchive()
     survivors, killed_log = [], []
     stats = {"generated": 0, "deduped": 0, "killed_list_blocked": 0, "gate_killed": 0}
     rng = random.Random(seed)
-    templates = ["vs", "vs_cot", "rd", "sit", "autotriz", "analogical", "memo",
+    bandit = DiscountedUCB(default_routing_arms(), gamma=0.95)
+    prev_moqd = 0.0
+    templates = ["vs", "vs_cot", "rd", "sit", "autotriz", "analogical", "memo", "coi",
                  "multi_persona", "provocateur"]
+    mechs = cfg["map_elites"]["mechanism_axis"]
+    payer_axes = cfg["map_elites"]["payer_decision_axis"]
     for s in range(sessions):
+        session_arm = templates[s % len(templates)]
         if backend == "stub":
-            cands = stub_candidates(s, domain, cfg["map_elites"]["mechanism_axis"],
-                                    cfg["map_elites"]["payer_decision_axis"], rng)
+            session_arm = bandit.select()
+            op = session_arm.split(":")[-1] if ":" in session_arm else templates[s % len(templates)]
+            ctx = OperatorContext(session=s, domain=domain, angle=ANGLES[s % len(ANGLES)], cfg=cfg, rng=rng)
+            cands = operator_generate(op, ctx, mechs, payer_axes)
+            if not cands:
+                cands = stub_candidates(s, domain, mechs, payer_axes, rng)
         else:
             tpl = templates[s % len(templates)]
             cands = llm_candidates(backend, tpl, s, domain, ANGLES[s % len(ANGLES)], cfg)
@@ -255,16 +271,29 @@ def run_sessions(cfg: dict, sessions: int, domain: str, backend: str,
                 child.notes = res.improved_version
                 killed_log[-1]["improved_child"] = child.name
                 continue
+            if cand.objectives is None:
+                cand.objectives = stub_objectives_from_fitness(res.score)
+            t_r, e_r = paired_renders(cand)
+            if not cand.terse_render:
+                cand.terse_render = t_r
+            if not cand.elaborated_render:
+                cand.elaborated_render = e_r
             archive.insert(cand, res.score)
+            mome.insert(cand, res.score, map_key=archive.cell_key(cand))
             survivors.append({"candidate": cand, "score": res.score,
                               "method": cand.method, "session": s})
+        if backend == "stub" and session_arm in bandit.stats:
+            bandit.update(
+                session_arm,
+                reward_from_archive(mome.moqd_hypervolume() - prev_moqd),
+            )
+        prev_moqd = mome.moqd_hypervolume()
     # Elo ranking over survivors (gate-passing only; Elo never rescues kills)
     if survivors:
-        results = {id(s["candidate"]): type("R", (), {"passed": True, "score": s["score"]})()
-                   for s in survivors}
-        ranked = elo_tournament([s["candidate"] for s in survivors], results,
-                                k=cfg["sampler"]["elo_k"],
-                                rounds=cfg["sampler"]["elo_rounds"], seed=seed)
+        pool = [s["candidate"] for s in survivors]
+        ranked = run_paired_tournament(pool, rounds=max(2, cfg["sampler"]["elo_rounds"]), seed=seed)
         order = {id(c): i for i, c in enumerate(ranked)}
         survivors.sort(key=lambda s: order[id(s["candidate"])])
+    stats["mome_occupants"] = mome.n_occupants()
+    stats["moqd_hypervolume"] = mome.moqd_hypervolume()
     return survivors, killed_log, archive, stats

@@ -1,5 +1,9 @@
 # MASTER PLAN — idea-gen
 
+Phase 2 status (Dec 8 2026): Cloud divergence modules landed in flat `idea_gen/`
+(router, operators, mome, portfolio, tournament, bandits, conformal); acceptance
+via `tests/test_phase2.py` + existing Phase 0/1 smoke tests. Not merged until reviewed.
+
 Status: governing plan, approved by Akil Dec 7 2026 (pasted full plan 23:56 PST).
 Repo: https://github.com/wijeratne-a/idea-gen (public, branch `main`).
 Local copy: `~/workspace/idea-gen-pipeline/` (this directory is the local

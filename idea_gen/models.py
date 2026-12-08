@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 PROMPT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prompts")
 
-TEMPLATES = ["vs", "vs_cot", "rd", "sit", "autotriz", "analogical", "memo",
+TEMPLATES = ["vs", "vs_cot", "rd", "sit", "autotriz", "analogical", "memo", "coi",
              "multi_persona", "cross_breed", "elo_tournament", "provocateur"]
 
 
