@@ -24,6 +24,8 @@ DEFAULTS = {
     "backends": {"default": "stub"},
     "verification": {"patent_rag": "not_configured", "unit_economics": "stub_model",
                      "prepay_test": "tracker_only"},
+    "vector_store": {"backend": "sqlite_standin", "sqlite_path": "data/vector_store.sqlite"},
+    "centroids": {"path": "data/centroids.json", "n_centroids": 150},
 }
 
 

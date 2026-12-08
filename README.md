@@ -1,99 +1,103 @@
 # Idea-Generation Pipeline
 
 Payer-first, gate-checked, MAP-Elites idea generation. Built 2026-12-07/08.
+Governing plan: [`MASTER_PLAN.md`](MASTER_PLAN.md). Agent invariants: [`AGENTS.md`](AGENTS.md).
+
 No FishAI work, no Teledyne data, no `fishai` / `aquatic-globe` repos.
+
+## Phase 1 layout (foundation)
+
+| path | what it does |
+|---|---|
+| `pyproject.toml` | **uv-compatible** project metadata; **zero required runtime deps** |
+| `AGENTS.md` | Universal invariants (Grok terminal CLI reads this) |
+| `.cursor/rules/*.mdc` | Path-scoped Cursor Desktop rules |
+| `.cursor/mcp.json` | Local grounding MCP via `uv run python -m idea_gen.grounding` |
+| `idea_gen/schemas.py` | `IdeaGenome`, `GroundedClaim`, `VentureObjectives` (stdlib dataclasses; Pydantic v2 in Phase 2) |
+| `idea_gen/vector_store.py` | **STAND-IN** sqlite3 + FTS5 hybrid store (`vector_store.backend: sqlite_standin`) |
+| `idea_gen/grounding.py` | Rate-limited USPTO / SEC / OpenAlex / S2 / Exa tools (`not_run` / `not_configured` without keys) |
+| `idea_gen/centroids.py` | **STAND-IN** k-means CVT centroids over killed-list + stub TF-IDF → `data/centroids.json` |
+| `idea_gen/self_improve.py` | §4 self-improve loop (diagnose → one edit → A/B → stop rules) |
+| `config.yaml` | gates, dedup, MAP-Elites, `vector_store`, `centroids` |
+
+**uv vs stdlib (v0):** The pipeline runs with **Python 3.11+ stdlib only**. `pyproject.toml` exists so editors and MCP can use `uv run` with optional `dev` / `mcp` extras (`ruff`, `pyright`, `pytest`, `fastmcp`). Nothing in `pip install` is required for `python3 -m idea_gen run` or the test suite.
 
 ## Rules baked in
 
-- Gates from `~/AGENTS.md` (10 gates, hard fail kills). **$50M+ is NOT a kill
-  gate** (dropped 2026-11-11); the $3M/yr floor is from `LOOP_BRIEF.md`.
-  Hardware / capital / permits / team are NOT kills (limitations lifted
-  2026-11-08).
-- Kill-plus-improve (2026-11-12): every kill logs a 1-sentence kill reason
-  AND an improved version fixing that exact reason.
-- Industry-moving 0-to-1 only (2026-11-13 pivot): a new market, transaction,
-  or decision unlocked by a record/data nobody collects — not another
-  benchmark feed. Vary the mechanism, not just the domain (2026-12-01).
-- Product sold is a finished outcome; AI is backstage only (no thin wrapper).
-- Killed list (`data/killed.json`, 140 entries) is loaded from
-  `company-idea-loop/STATE.md` + `LOOP_BRIEF.md` + post-loop kills in
-  `MEMORY.md` (franchise diligence re-kill, dental audit kill, defense
-  supplier forecast, dog training, appliance sound, desal, HAB, crypto
-  family law, council DVR, etc.). Near-duplicates are blocked on sight.
-- Verification is NEVER faked: patent RAG / unit-economics / prepay hooks
-  return `not_run` until wired (`idea_gen/verification.py`).
+- Gates from `~/AGENTS.md` (10 gates, hard fail kills). **$50M+ is NOT a kill gate**; the $3M/yr floor is from `LOOP_BRIEF.md`.
+- Kill-plus-improve: every kill logs a 1-sentence kill reason AND an improved version.
+- Killed list (`data/killed.json`, **140 entries**) — do not shrink or edit to force passes.
+- Verification is NEVER faked: hooks return `not_run` / `not_configured` until wired (`idea_gen/verification.py`).
 
-## Layout
+## Core v0 modules
 
 | path | what it does |
 |---|---|
 | `config.yaml` | gates, killed-list path, MAP-Elites axes, sampler settings |
 | `prompts/` | VS, VS-CoT, RD, SIT, AutoTRIZ, Analogical, MeMo, multi-persona, cross-breed, Elo tournament, provocateur templates |
 | `idea_gen/config.py` | stdlib-only YAML-subset loader |
-| `idea_gen/models.py` | Candidate record + template rendering |
+| `idea_gen/models.py` | `Candidate` record + Phase 1 genome fields + template rendering |
 | `idea_gen/dedup.py` | exact / near-duplicate / TF-IDF cosine (0.95) + killed-list block |
-| `idea_gen/archive.py` | MAP-Elites grid (Mechanism x Payer Decision), elite per cell, QD-Score; JSON + SQLite |
+| `idea_gen/archive.py` | MAP-Elites grid, QD-Score; JSON + SQLite |
 | `idea_gen/evaluator.py` | 10-gate checker + kill-plus-improve logger |
-| `idea_gen/llm_parse.py` | strict `NAME | PAYER | …` line parser for LLM backends |
+| `idea_gen/llm_parse.py` | strict `NAME \| PAYER \| …` line parser for LLM backends |
 | `idea_gen/generators.py` | multi-session runner, stub backend, LLM backends, Elo tournament, cross-breed |
 | `idea_gen/verification.py` | stubs: patent/prior-art RAG, unit-economics, prepay-test tracker |
 | `idea_gen/__main__.py` | CLI |
-| `data/killed.json` | 140 killed/parked/survivor entries (do-not-regenerate list) |
-| `tests/test_pipeline.py` | smoke tests: dedup, MAP-Elites insertion, gate kills, killed-list block |
+| `tests/test_pipeline.py` | smoke tests (PR #1 regression suite) |
+| `tests/test_phase1.py` | Phase 1 schemas, grounding, vector store, centroids, self-improve |
 
 ## Run
 
 ```bash
-cd ~/workspace/idea-gen-pipeline
+cd idea-gen
 python3 -m idea_gen run --sessions 5 --domain any --out runs/<date>/
-# → runs/<date>/survivors.md, killed.md, archive.json, archive.sqlite, summary.json
 python3 tests/test_pipeline.py
+python3 tests/test_phase1.py
+python3 -m idea_gen.self_improve --dry-run
 ```
 
-Default backend is `stub`: deterministic combinatorial scaffolds
-(mechanism x payer-decision x angle) that run offline. Stub scaffolds leave
-incumbent / data / kill-test blank, so the gate checker kills most of them —
-that is the funnel working. Fill those fields from research (or use an LLM
-backend) to get survivors.
+Default backend is `stub`: deterministic scaffolds that leave incumbent / data / kill-test blank, so gates kill most candidates — diagnose 0-survivor stub runs as **missing data**, not bad ideas (`idea_gen/self_improve.py`).
+
+## Grounding tools (Phase 1)
+
+Import directly (no keys → no network):
+
+```bash
+python3 -c "from idea_gen.grounding import uspto_odp_search; print(uspto_odp_search('seal'))"
+```
+
+Environment variables (never commit): `USPTO_ODP_API_KEY`, `OPENALEX_API_KEY`, `SEMANTIC_SCHOLAR_API_KEY`, `EXA_API_KEY`. SEC EDGAR needs only `IDEA_GEN_USER_AGENT` (set a contact string) when you choose to call live EDGAR.
+
+MCP (optional, requires `uv sync --extra mcp` or `pip install fastmcp`):
+
+```bash
+uv run python -m idea_gen.grounding
+```
+
+Without `uv`, use `python3 -m idea_gen.grounding` (stdio server only when `fastmcp` is installed).
+
+## Stand-ins (clearly labelled)
+
+| component | Phase 1 stand-in | Production swap |
+|---|---|---|
+| Vector store | sqlite3 + FTS5 in `data/vector_store.sqlite` | `vector_store.backend: qdrant` (Phase 2) |
+| Centroids | k-means on killed-list stub embeddings (`data/centroids.json`, `"stand_in": true`) | pyribs + patent/startup corpus |
+| Embeddings in dedup | TF-IDF cosine | Voyage / Qwen3-Embedding (Phase 2) |
 
 ## Tier 1 — commercial APIs only
 
 ```bash
 export OPENAI_API_KEY=...        # or ANTHROPIC_API_KEY=...
 python3 -m idea_gen run --sessions 5 --domain any --backend openai --out runs/<date>/
-# --backend anthropic works the same way. Temperature 0.7 (config).
 ```
 
-LLM output is parsed strictly: only lines in
-`NAME | PAYER | DECISION | PRICE | BUYERS | MECHANISM | PAYER_DECISION`
-format become candidates; anything else is dropped.
+LLM output is parsed strictly via `idea_gen/llm_parse.py` — non-conforming lines are dropped.
 
-## Tier 2 — open-weight (EES + DRY + XTC, T 1.0–1.3)
+## Tier 2 — open-weight (local Track A)
 
-Run an OpenAI-compatible server (e.g. llama.cpp server) with an open-weight
-model, sampler chain EES + DRY + XTC, temperature 1.0–1.3, then:
-
-```bash
-export OPENAI_BASE_URL=http://localhost:8080/v1/chat/completions
-export LOCAL_MODEL=<model-id>
-python3 -m idea_gen run --sessions 5 --domain any --backend local --out runs/<date>/
-```
-
-Sampler settings live server-side (llama.cpp `--samplers` / sampling params);
-the pipeline only sets the temperature band via config
-(`sampler.temperature_tier2_min/max`). VS uses 5 responses with p<0.10
-novelty cutoff; Elo uses K=32, 3 rounds, start 1500.
+Sampling (DRY, EES, XTC, temperature 1.0–1.3) is server-side only; do not send temperature to locked cloud models.
 
 ## GitHub
 
-No GitHub repo exists for this yet (checked 2026-12-08: `wijeratne-a` has no
-`idea-gen-pipeline` repo; GitHub token is expired, so it cannot be created
-via API). To put it on GitHub, Akil runs once:
-
-```bash
-gh repo create wijeratne-a/idea-gen-pipeline --public --source ~/workspace/idea-gen-pipeline --push
-# (needs a fresh `gh auth login` first — the stored token expired)
-```
-
-Then Cursor agents can target it with:
-`cursor_agents.py create --repo-url https://github.com/wijeratne-a/idea-gen-pipeline ...`
+https://github.com/wijeratne-a/idea-gen (branch `main`).

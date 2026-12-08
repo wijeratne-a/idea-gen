@@ -1,0 +1,11 @@
+---
+description: LLM API parameter guardrails for cloud vs local tracks
+globs: idea_gen/generators.py,prompts/**/*
+alwaysApply: true
+---
+
+# LLM parameter guardrails
+
+- **Cloud / API reasoning models**: do not send `temperature`, `top_p`, or `top_k` when the model is on the locked list in `MASTER_PLAN.md` §7.
+- **Local open-weight (Track A)**: DRY → EES → XTC, then temperature in 1.0–1.3 — server-side samplers only.
+- LLM backends must keep **strict** `llm_parse.parse_pipe_candidates` — no loose JSON fallback for candidates.

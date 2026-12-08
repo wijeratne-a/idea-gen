@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "idea-gen-grounding": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "idea_gen.grounding"],
+      "env": {
+        "USPTO_ODP_API_KEY": "${env:USPTO_ODP_API_KEY}",
+        "OPENALEX_API_KEY": "${env:OPENALEX_API_KEY}",
+        "SEMANTIC_SCHOLAR_API_KEY": "${env:SEMANTIC_SCHOLAR_API_KEY}",
+        "EXA_API_KEY": "${env:EXA_API_KEY}",
+        "IDEA_GEN_USER_AGENT": "${env:IDEA_GEN_USER_AGENT}"
+      }
+    }
+  }
+}
