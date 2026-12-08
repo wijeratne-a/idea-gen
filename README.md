@@ -34,6 +34,7 @@ No FishAI work, no Teledyne data, no `fishai` / `aquatic-globe` repos.
 | `idea_gen/dedup.py` | exact / near-duplicate / TF-IDF cosine (0.95) + killed-list block |
 | `idea_gen/archive.py` | MAP-Elites grid (Mechanism x Payer Decision), elite per cell, QD-Score; JSON + SQLite |
 | `idea_gen/evaluator.py` | 10-gate checker + kill-plus-improve logger |
+| `idea_gen/llm_parse.py` | strict `NAME | PAYER | …` line parser for LLM backends |
 | `idea_gen/generators.py` | multi-session runner, stub backend, LLM backends, Elo tournament, cross-breed |
 | `idea_gen/verification.py` | stubs: patent/prior-art RAG, unit-economics, prepay-test tracker |
 | `idea_gen/__main__.py` | CLI |
