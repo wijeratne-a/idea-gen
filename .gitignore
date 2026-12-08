@@ -2,6 +2,8 @@ runs/*
 !runs/.gitkeep
 !runs/cloud-first-20261208/
 !runs/cloud-first-20261208/plan.md
+!runs/cursor-brain-20261208/
+!runs/cursor-brain-20261208/**
 __pycache__/
 *.pyc
 data/vector_store.sqlite
