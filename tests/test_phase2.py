@@ -12,7 +12,6 @@ from idea_gen.mome import CellParetoFront, MomeArchive, dominates
 from idea_gen.operators import load_triz_matrix, triz_lookup
 from idea_gen.portfolio import (
     dpp_shortlist,
-    embedding_from_text,
     quality_weighted_vendi,
     top_k_by_quality,
 )
@@ -114,18 +113,27 @@ def test_mome_pareto_eviction():
 
 
 def test_dpp_shortlist_qvs_beats_top_k():
-    texts = [
-        "district clerk custody minutes special district",
-        "taco truck loyalty surfers beach",
-        "mine evidence audit diesel permit",
-        "pharmacy win contract payer decision",
-        "hotel capture revenue franchisee seat",
+    """Top-3 by quality are near-duplicate embeddings; DPP must swap in diversity."""
+
+    def _unit(*coords: float) -> list[float]:
+        v = list(coords) + [0.0] * (16 - len(coords))
+        n = sum(x * x for x in v) ** 0.5
+        return [x / n for x in v]
+
+    # Indices 0–2: almost colinear (high mutual similarity). 3–4: orthogonal axes.
+    embs = [
+        _unit(1.0, 0.01),
+        _unit(1.0, 0.02),
+        _unit(1.0, 0.03),
+        _unit(0.0, 1.0),
+        _unit(0.0, 0.0, 1.0),
     ]
-    qualities = [0.95, 0.94, 0.93, 0.92, 0.91]
-    embs = [embedding_from_text(t) for t in texts]
+    qualities = [0.99, 0.98, 0.97, 0.86, 0.85]
     k = 3
     topk = top_k_by_quality(qualities, k)
+    assert topk == [0, 1, 2]
     dpp_idx = dpp_shortlist(qualities, embs, k=k, theta=0.7)
+    assert dpp_idx != topk
     qvs_top = quality_weighted_vendi([qualities[i] for i in topk], [embs[i] for i in topk])
     qvs_dpp = quality_weighted_vendi([qualities[i] for i in dpp_idx], [embs[i] for i in dpp_idx])
     assert qvs_dpp > qvs_top, (qvs_dpp, qvs_top, topk, dpp_idx)
