@@ -1,0 +1,851 @@
+{
+ "version": 1,
+ "sources": [
+  "company-idea-loop/STATE.md",
+  "company-idea-loop/LOOP_BRIEF.md",
+  "MEMORY.md (post-loop kills 2026-11-05..12-04)"
+ ],
+ "count": 140,
+ "entries": [
+  {
+   "name": "District Clerk-of-Record for small CA independent special districts",
+   "context": "Lens B",
+   "kill_reason": "~2,300 independent districts; Controller/CPA regime unowned (Streamline owns only websites; CPAs sell hours). TAM \u2248 $7.2M/yr CA serviceable (1,200 \u00d7 $6k). Moat: custody of minutes/filing archive. Test",
+   "source": "STATE.md"
+  },
+  {
+   "name": "SMARA annual compliance seat for small CA surface mines",
+   "context": "Lens B, narrow",
+   "kill_reason": "~1,036 mines owe annual report (Jul 1) + FACE update; fines to $5,000/day; only hourly engineering firms serve it. TAM \u2248 $3.3\u20135.7M/yr CA. Akil edge: imagery-measured disturbed acreage for FACE quantit",
+   "source": "STATE.md"
+  },
+  {
+   "name": "ADA Title II document-accessibility remediation for small public entities",
+   "context": "Lens C",
+   "kill_reason": "DOJ rule: WCAG 2.1 AA for government web content/documents; small entities + all special districts due Apr 26, 2028 (NFB suit could snap back to 2027). ~91k local governments nationally; serviceable e",
+   "source": "STATE.md"
+  },
+  {
+   "name": "Prior-auth action-evidence of record for independent physician practices",
+   "context": "Lens F3, narrow, deadline-timed",
+   "kill_reason": "practices and their AI agents submit/appeal prior auths across payer portals, RCM platforms, AI phone agents, and fax; from Jan 1, 2027, FHIR APIs under CMS-0057-F. Every channel keeps its own log \u2014 o",
+   "source": "STATE.md"
+  },
+  {
+   "name": "RCFE compliance file-of-record (\u226416 beds, CA)",
+   "context": "Lens B",
+   "kill_reason": "8,000+ homes; TAM \u2248 $14.6M/yr; EHR vendors sell software, consultants sell rescue. Unresolved: owner willingness-to-pay + churn. Decider: 20 calls, <$1k; kill if <3 prepay $149/mo.",
+   "source": "STATE.md"
+  },
+  {
+   "name": "Industrial pretreatment self-monitoring for small metal finishers",
+   "context": "Lens B",
+   "kill_reason": "enumerable via city permittee lists, but labs half-own the seat via sampling contracts; viable only white-label through a lab partner.",
+   "source": "STATE.md"
+  },
+  {
+   "name": "FRA paperwork admin for short lines",
+   "context": "Lens B",
+   "kill_reason": "TAM works only at \u2265$1k/mo; relationship-year sales cycles fail speed.",
+   "source": "STATE.md"
+  },
+  {
+   "name": "CBAM data service for US SME metal producers",
+   "context": "Lens C",
+   "kill_reason": "EU carbon border regime live Jan 2026; punitive default markups (+10/20/30%) squeeze US suppliers; supplier-side prep seat unowned. Parked ONLY on unverified buyer count: TAM est. $3.3\u20139.8M/yr straddl",
+   "source": "STATE.md"
+  },
+  {
+   "name": "Multi-state packaging EPR data service",
+   "context": "Lens C, mini-analysis",
+   "kill_reason": "CA SB 54 dated wave real (participation required from Jan 1, 2027), but CAA + Source Intelligence/Certivo-class vendors forming around the generalist seat; only a single-vertical wedge might survive.",
+   "source": "STATE.md"
+  },
+  {
+   "name": "Dual-use HAB/nutrient sensing with government as R&D funder",
+   "context": "Lens H, strongest H candidate \u2014 PARKED as a CAPITAL STRATEGY, not a company",
+   "kill_reason": "don't sell to DoD; harvest SBIR/STTR (reauthorized FY26: $250K Phase I, $1.7\u20132M Phase II) and USACE's ERDCWERX vehicle, which has a LIVE prototype solicitation for continuous freshwater sensing explic",
+   "source": "STATE.md"
+  },
+  {
+   "name": "AI-submission integrity layer for public records/comments",
+   "context": "Lens H",
+   "kill_reason": "CA SB 1159 (Ch. 863, signed Sept 30, 2026) redefines \"person\" across seven participation laws to exclude AI systems (AI flooding agencies with records requests/comments); verification is the named pro",
+   "source": "STATE.md"
+  },
+  {
+   "name": "CA Zone 0 defensible-space documentation",
+   "context": "Lens C, watch item \u2014 status updated 03:08",
+   "kill_reason": "Board of Forestry adopted the final draft 8\u20130 on Aug 19, 2026 (softer than proposed: min 1-ft noncombustible strip + low-combustibility band to the 5-ft line), but WITHDREW its OAL filing (2026-0828-0",
+   "source": "STATE.md"
+  },
+  {
+   "name": "School radon testing program, Iowa-first",
+   "context": "Lens A",
+   "kill_reason": "~13 states mandate school radon testing; Iowa HF 2412 forces every public school to test by Jul 1, 2027, then every 5 years. Gross multi-state market \u2248 $16M/yr (est.). Parked: test kits are $15\u201320 com",
+   "source": "STATE.md"
+  },
+  {
+   "name": "CA water-loss audit validation (SB 555)",
+   "context": "Lens A",
+   "kill_reason": "~400 urban water suppliers must file a validated audit with DWR every Oct 1; a genuine credential seat. Parked: CA validation-only TAM \u2248 $3.2M/yr (at the floor), the WSO/Cavanaugh validator guild is e",
+   "source": "STATE.md"
+  },
+  {
+   "name": "Ag spray-drone (FAA Part 137) compliance records",
+   "context": "Lens E",
+   "kill_reason": "federal record mandate (\u00a7137.71, kept \u226512 months); 1,710 approved UAS operators (+58% YoY), 16.4M drone-treated acres in 2025. Parked: Rantizo (Bayer-backed) already sells operator software, DJI Smart",
+   "source": "STATE.md"
+  },
+  {
+   "name": "AI-governance attestation + authorized-agent registry for independent insurance agencies",
+   "context": "Lens F3",
+   "kill_reason": "agency AI use jumped 15%\u219246% in two years; Verisk AI-exclusion forms effective Jan 2026 and Berkley's absolute AI exclusion create dated E&O pressure; Vertafore can't attest to tools outside its own p",
+   "source": "STATE.md"
+  },
+  {
+   "name": "Agent-Change Evidence File for SOC 2 / ISO 27001 audits",
+   "context": "Lens F2, strongest F2 candidate",
+   "kill_reason": "cross-vendor provenance ledger (prompt/model/session/human-verification chain) normalized into auditor workpapers (CC8.1/CC6.3); GitHub streams only its own surface and can't credibly self-attest to a",
+   "source": "STATE.md"
+  },
+  {
+   "name": "CRA Technical-File Custody for software-heavy manufacturers",
+   "context": "Lens F2",
+   "kill_reason": "EU Cyber Resilience Act: Article 14 reporting live Sep 11, 2026, full duties Dec 11, 2027; SBOM generation is commoditized, the seat is custody of the judgment layer (VEX, justifications, incident log",
+   "source": "STATE.md"
+  },
+  {
+   "name": "OSS Agent-Contribution Policy Registry & Attestation File",
+   "context": "Lens F2, narrow",
+   "kill_reason": "QGIS/OpenJDK/GDAL moved to attestation-based policies because detection fails; ~1,500 LF project communities. Parked: maintainers suffer but never hold budget; foundations pay by committee; TAM clears",
+   "source": "STATE.md"
+  },
+  {
+   "name": "AI-controls evidence pack for E&O renewal (design professionals first)",
+   "context": "Focus iteration 23:45, conditional",
+   "kill_reason": "Verisk CG 40 47/48 exclusion forms + Berkley absolute AI exclusion landing in 2026\u20132027 E&O renewals; EPLI markets adding AI questionnaires at renewal. Nobody sells the operated outcome (underwriter-r",
+   "source": "STATE.md"
+  },
+  {
+   "name": "Agent-payment dispute & authorization evidence program for community banks / credit unions",
+   "context": "Lens F1, strongest F1 candidate",
+   "kill_reason": "~8,450 US FIs; serviceable ~5,000 \u00d7 $6k/yr \u2248 $30M TAM. When a customer's agent overbuys or pays wrong, Reg E timelines force the bank to decide and document authorization, but the evidence is scattere",
+   "source": "STATE.md"
+  },
+  {
+   "name": "Crypto & digital assets",
+   "context": "",
+   "kill_reason": "neglected plumbing around the hype: reconciliation, servicing, estate/death handling, compliance for small money transmitters or niche asset classes, tax/reporting gaps for specific instruments. Heavi",
+   "source": "LOOP_BRIEF.md"
+  },
+  {
+   "name": "Financial markets & financial services",
+   "context": "",
+   "kill_reason": "back/middle-office pain at small funds, RIAs, community banks, insurers, brokers: filings, reconciliations, examinations, record retention. Regulated and incumbent-rich; the gap, if any, is at the sma",
+   "source": "LOOP_BRIEF.md"
+  },
+  {
+   "name": "How AI is changing industries",
+   "context": "",
+   "kill_reason": "second-order needs created by AI adoption: verification, provenance, liability, audit trails, credentialing, insurance, workflow breakage at firms adopting AI badly. Caution: Akil does not want a thin",
+   "source": "LOOP_BRIEF.md"
+  },
+  {
+   "name": "Industries NOT affected by AI",
+   "context": "",
+   "kill_reason": "physical, local, licensed, liability-bound work where AI adoption is irrelevant: the moat is the physical/legal world itself. Look for the paperwork, scheduling, inspection, and record layers around t",
+   "source": "LOOP_BRIEF.md"
+  },
+  {
+   "name": "Franchise diligence / unit-P&L feed",
+   "context": "Dec 4 re-kill; killed Nov 12",
+   "kill_reason": "FranMetrics, Franchise Business Review, FranchiseVS, VetMyFranchise, VettedBiz/FRANdata own unit-P&L data; franchisees will not share real books with a broker-side collector. Revives only with a named partner holding unit P&Ls.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Dental estimate-vs-payment audit (full)",
+   "context": "Dec 4",
+   "kill_reason": "Existing vendors already do claim follow-up and appeals; practice software already joins estimate to payment. Live wedge is appeal-only auto-drafted appeals (separate candidate, conditional).",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Defense supplier delivery forecast (promised-vs-actual PO)",
+   "context": "Nov 30 \u2014 Akil: Kill this idea",
+   "kill_reason": "No single owner pays; promised date revised 3-4x; forecast changes nothing when supplier is sole-source/qualified; $299/mo faces same procurement review as $10k tool.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Dog-training buyer-side fix",
+   "context": "Nov 12",
+   "kill_reason": "Rover launched training Mar 5 2026 and acquired GoodPup 2025; no partner would buy or seed a pooled feed. Do not re-skin a fourth time.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Appliance-sound failure prediction",
+   "context": "Nov 11",
+   "kill_reason": "Payer != beneficiary (managers don't pay repairs, owners do); ~1-2% event rarity (~$3,700/yr per 5,000 units).",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Desalination-plant ideas (all)",
+   "context": "Nov 5-06 \u2014 Akil: Kill all",
+   "kill_reason": "Hunt stopped; do not re-pitch unless lane reopened.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "HAB 24-48h single-intake forecast",
+   "context": "Nov 06",
+   "kill_reason": "FAILED kill criteria on real VIIRS data (Carlsbad FAR 0.68; persistence beat detection).",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Crypto asset discovery for family law",
+   "context": "Nov 05",
+   "kill_reason": "Akil: No crypto right now.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "City-council DVR (standalone)",
+   "context": "Nov 07",
+   "kill_reason": "Killed as standalone $50M+ (Hamlet, Prophetic CouncilAI, Cloverleaf AI own it); only weak conditional wedge is Ventura-only attorney work product per matter.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Tinder for pet adoption",
+   "context": "Nov 05",
+   "kill_reason": "Already exists; adopters/shelters pay little.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "AI for veterinary scans",
+   "context": "Nov 05",
+   "kill_reason": "Owned by incumbents.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Ocean digital twin",
+   "context": "Oct 22-25",
+   "kill_reason": "DEAD \u2014 do not re-pitch.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Ocean AI copilot / GPT wrapper",
+   "context": "Oct 22-25",
+   "kill_reason": "DEAD \u2014 do not re-pitch.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Animal-translation quest",
+   "context": "Oct 22-25",
+   "kill_reason": "DEAD \u2014 do not re-pitch.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "inKind-framework copy",
+   "context": "Nov 09",
+   "kill_reason": "Copy of an existing model \u2014 do not re-pitch as own idea.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Shinkei Systems copy (give-tool-free, own-transaction)",
+   "context": "Nov 08",
+   "kill_reason": "Copy of an existing model \u2014 do not re-pitch as own idea.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Virtual mouse / virtual cell / Alexander lab",
+   "context": "Dec 01",
+   "kill_reason": "Killed in truth-feed critique round.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Drug-pipeline flip",
+   "context": "Dec 01",
+   "kill_reason": "Killed in truth-feed critique round.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Food-truck daily prep forecasting",
+   "context": "SURVIVOR \u2014 NOT killed",
+   "kill_reason": "Pooled working idea #1, $69/truck/mo. Listed here so dedup treats it as already-owned, not a fresh candidate.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Remodel milestone escrow",
+   "context": "SURVIVOR Dec 03",
+   "kill_reason": "December 3 fresh-hunt survivor; do not regenerate as new.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Haul premium",
+   "context": "SURVIVOR Dec 03",
+   "kill_reason": "December 3 fresh-hunt survivor; edge weakened after FishAI quit.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "District Clerk-of-Record + ADA remediation bundle",
+   "context": "SURVIVOR Oct 21",
+   "kill_reason": "Top synthesis pick; do not regenerate as new.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Prior-auth action-evidence of record",
+   "context": "SURVIVOR Oct 21",
+   "kill_reason": "Do not regenerate as new.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "SMARA annual compliance seat",
+   "context": "SURVIVOR Oct 21",
+   "kill_reason": "Do not regenerate as new.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "AI-controls E&O evidence pack (design professionals)",
+   "context": "SURVIVOR Oct 21",
+   "kill_reason": "Conditional survivor; do not regenerate as new.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "Dental appeal-only auto-drafted appeals",
+   "context": "LIVE WEDGE Dec 04",
+   "kill_reason": "Appeal-only wedge for top downcode/denial codes, per-dollar-recovered, small in-house-billing practices; conditional on 5-practice 90-day kill test with 2 prepaying. Not killed \u2014 do not block as killed, do not regenerate as new.",
+   "source": "MEMORY.md"
+  },
+  {
+   "name": "CA public pool compliance logs",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "VivoAquatics + Pool Shark H2O fill it",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Construction lien/prelim notices",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Levelset/Procore/BICA, commodity",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "AB 2801 deposit-photo documentation",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Absorbed as a free feature",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "SB 326/721 balcony inspections",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Deadlines passed, engineer bottleneck",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Body removal / first-call transport",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Incumbent + platform exist",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Medical waste small generators",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Mature, mail-back economics set",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Ranch trough water monitoring",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Loop killed list",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Small-utility lift-station SCADA",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Loop killed list",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Grease traps for chains",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Loop killed list",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Legionella temp logging",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Loop killed list",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Sargassum forecasting for hotels",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Direct competitor sells it",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "DOT drug-testing consortiums",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Commoditized, Foley/DISA scale",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Building energy benchmarking filings",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Per-city firms + weak penalties",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Construction SWPPP software",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "6+ platforms already sell weather triggers",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "MSHA Part 46 training records",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Vendors bundle recordkeeping",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "CA professional fiduciary back office",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "~1k licensees, too small AND their billable work",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "WA boatyard permit help",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Nonprofit already assists free",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Clean Truck Check services",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Mobile tester market formed in ~2 years, price war",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Playground CPSI inspections",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Annual work is policy not mandate; JPAs provide it",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Septic phone answering / generic AI-for-trades",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "Platform absorption; Akil does not want an AI company",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Generic AI wrappers, dropshipping, faceless content",
+   "context": "LOOP_BRIEF killed",
+   "kill_reason": "High competition, low EV",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Backflow testing records",
+   "context": "STATE.md Lens A",
+   "kill_reason": "BSI Online/HydroCorp own it",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "NFPA 110 generator monitoring",
+   "context": "STATE.md Lens A",
+   "kill_reason": "OmniMetrix, just acquired Gen-Tracker",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Refrigerant compliance tracking",
+   "context": "STATE.md Lens A",
+   "kill_reason": "Fexa TrakRef",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Private stormwater BMP service",
+   "context": "STATE.md Lens A",
+   "kill_reason": "AQUALIS",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Compost PFRP temperature monitoring",
+   "context": "STATE.md Lens A",
+   "kill_reason": "Reotemp CompostWatch / Quanturi / Green Mountain bundle audit-ready logging",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Livestock lagoon freeboard sensing",
+   "context": "STATE.md Lens A",
+   "kill_reason": "BinMaster PitView + RealmFive sell sensor + alerts + reporting",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Real-time silica monitoring",
+   "context": "STATE.md Lens A",
+   "kill_reason": "No cheap direct-reading sensor exists \u2014 physics kill",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Outsourced FINOP/FOCUS filing for small broker-dealers",
+   "context": "STATE.md Lens D",
+   "kill_reason": "7 direct vendors; seat is one person's Series 27 license",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Bitcoin ATM compliance-of-record",
+   "context": "STATE.md Lens D",
+   "kill_reason": "BitAML + platform bundling + shrinking operator base",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Fractional compliance for state RIAs",
+   "context": "STATE.md Lens D",
+   "kill_reason": "ComplyMint sells the exact concept at $500/mo",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "1099-DA reporting",
+   "context": "STATE.md Lens D",
+   "kill_reason": "TaxBit/Ledgible",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Crypto fund admin",
+   "context": "STATE.md Lens D",
+   "kill_reason": "Formidium/Sudrania",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Crypto accounting",
+   "context": "STATE.md Lens D",
+   "kill_reason": "Bitwave/Cryptio",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Crypto inheritance",
+   "context": "STATE.md Lens D",
+   "kill_reason": "Casa",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Elevator compliance management for independent owners",
+   "context": "STATE.md Lens E",
+   "kill_reason": "ATIS sells the exact seat as TEAM subscription",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Vendor payment-change / AP fraud verification",
+   "context": "STATE.md Lens E",
+   "kill_reason": "Eftsure owns the network seat, 4,000+ orgs",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "BOI/CTA filing services",
+   "context": "STATE.md Lens C",
+   "kill_reason": "Repealed for domestic companies \u2014 vapor wave",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "CA SB 261 climate reports",
+   "context": "STATE.md Lens C",
+   "kill_reason": "Enjoined Nov 2025",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "FSMA 204 traceability concierge",
+   "context": "STATE.md Lens C",
+   "kill_reason": "ReposiTrak owns the network seat at $179/mo; enforcement paused to Jul 2028",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "PFAS small-system monitoring",
+   "context": "STATE.md Lens C",
+   "kill_reason": "EPA slowed wave to 2031; 120Water owns the seat",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Lead service line support",
+   "context": "STATE.md Lens C",
+   "kill_reason": "120Water/BlueConduit own it",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "EU battery passport for US exporters",
+   "context": "STATE.md Lens C",
+   "kill_reason": "US SME count too thin",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Colorado AI Act compliance",
+   "context": "STATE.md Lens C",
+   "kill_reason": "Funded governance vendors + vapor risk",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Candidate-identity verification for staffing firms",
+   "context": "STATE.md Lens G",
+   "kill_reason": "Checkr launched Fraud Detection Suite Oct 8 2026",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Lead-dispute evidence for home-services contractors",
+   "context": "STATE.md Lens G",
+   "kill_reason": "Platform is judge, remedy capped in-kind credits",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Grant-application authenticity for foundations",
+   "context": "STATE.md Lens G",
+   "kill_reason": "Buyers exit to invitation-only instead of buying verification",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Claims-photo provenance",
+   "context": "STATE.md Lens G",
+   "kill_reason": "Truepic inside Verisk Xactware/ClaimSearch",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Rental-application fraud",
+   "context": "STATE.md Lens G",
+   "kill_reason": "Snappt, TurboTenant bundle",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Lending document fraud",
+   "context": "STATE.md Lens G",
+   "kill_reason": "Ocrolus Detect made free Oct 12 2026",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Deepfake detection",
+   "context": "STATE.md Lens G",
+   "kill_reason": "20+ vendors; Pindrop $1M warranty",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Synthetic identity verification",
+   "context": "STATE.md Lens G",
+   "kill_reason": "SentiLink/Socure",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Remote-closing identity",
+   "context": "STATE.md Lens G",
+   "kill_reason": "Proof/CertifID",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "AI-error insurance",
+   "context": "STATE.md Lens G",
+   "kill_reason": "Armilla/Testudo/Munich Re",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "ITAR/export-control compliance-of-record for tiny defense suppliers",
+   "context": "STATE.md Lens H",
+   "kill_reason": "Consultant guild + OCR EASE/Descartes + NIST MEP subsidized centers",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "FOIA workflow software",
+   "context": "STATE.md Lens H",
+   "kill_reason": "10+ vendors incl. FedRAMP-High Casepoint",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Benefits identity verification",
+   "context": "STATE.md Lens H",
+   "kill_reason": "ID.me/Socure",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "ATO fast-track service",
+   "context": "STATE.md Lens H",
+   "kill_reason": "Second Front Game Warden",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Prime supplier portals",
+   "context": "STATE.md Lens H",
+   "kill_reason": "Exostar = primes' JV",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "SBIR proposal-writing service",
+   "context": "STATE.md Lens H",
+   "kill_reason": "Guild + SBA FAST/SBDC free",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "MSB quarterly Call Report seat",
+   "context": "STATE.md General 01:38",
+   "kill_reason": "Harbor Compliance + Chartwell sell license-maintenance seat",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "CA farm labor contractor compliance",
+   "context": "STATE.md General 01:38",
+   "kill_reason": "~$2.9M/yr below floor + CALFLCA free provision",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "CA PUR monthly filing seat",
+   "context": "STATE.md General 02:08",
+   "kill_reason": "STATE-AS-FREE-VENDOR: CalAgPermits free portal + 5 integrated vendors",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "RIA independent AML testing",
+   "context": "STATE.md General 02:38",
+   "kill_reason": "Regulatory vapor: FinCEN exemptive order pushed Jan 2026 to Jan 2028",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Reg S-P incident response for small RIAs",
+   "context": "STATE.md General 02:38",
+   "kill_reason": "MSP guild occupancy",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "CA DFAL ongoing compliance",
+   "context": "STATE.md General 02:38",
+   "kill_reason": "No public DFPI licensee list; licensing guild owns entry",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "GENIUS Act issuer reserve reporting",
+   "context": "STATE.md General 02:38",
+   "kill_reason": "Handful of issuers; attestations assigned to registered accounting firms",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "MN PFAS reporting",
+   "context": "STATE.md General 02:38",
+   "kill_reason": "Deadline extended twice; MPCA PRISM free portal",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "MoCRA small-brand compliance",
+   "context": "STATE.md General 02:38",
+   "kill_reason": "Cosmereg/Liberty/Argents/CARE Europe + FDA Cosmetics Direct free portal",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Agent-payment dispute evidence vault for merchants (cross-protocol chargeback)",
+   "context": "STATE.md Lens F1",
+   "kill_reason": "Chargeflow publishes agent-evidence playbook; Justt $100M raised; Stripe/PayPal/Shopify bundle mandate capture",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Cross-platform agent authority/revocation registry for SMBs",
+   "context": "STATE.md Lens F1",
+   "kill_reason": "Revocation binds only at credential layer platforms own; network-effect-first",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Generic agent audit trails / agent identity / token management",
+   "context": "STATE.md Lens F2",
+   "kill_reason": "Okta, Descope funded guild",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "AI code-review category",
+   "context": "STATE.md Lens F2",
+   "kill_reason": "CodeRabbit ~140k paid users, ~$420M category ARR; GitHub quarterly absorption",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "CSBS AI Supervisory Framework exam-evidence file",
+   "context": "STATE.md Focus 00:38",
+   "kill_reason": "DefenseStorm + Ncontracts + RiskRaptor; discretionary framework, no new legal requirements",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "EU AI Act high-risk provider file",
+   "context": "STATE.md Focus 00:38",
+   "kill_reason": "Funded guild of 10+; Annex III duties deferred to Dec 2 2027",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "EU AI Liability Directive defensive file",
+   "context": "STATE.md Focus 00:38",
+   "kill_reason": "WITHDRAWN Oct 2025 \u2014 vapor",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "PBM audit-defense readiness for independents",
+   "context": "STATE.md General 01:08",
+   "kill_reason": "RxDefense sells exact seat at $149/mo + RxDelta $199/mo",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "OSHA ITA done-for-you filing",
+   "context": "STATE.md General 01:08",
+   "kill_reason": "Software owns workflow; concierge seat never formed in ~9 yrs",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Workers comp premium-audit prep for small contractors",
+   "context": "STATE.md General 01:08",
+   "kill_reason": "Reliable Premium Management white-labels exact seat ~$80/audit through brokers/CPAs/payroll",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Unclaimed-property holder filing",
+   "context": "STATE.md General 01:08",
+   "kill_reason": "State free portals; CPAs bundle; enforcement targets scale holders",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Prop 65 warning-compliance file for small DTC brands",
+   "context": "STATE.md General 01:08",
+   "kill_reason": "QIMA/SGS/TUV SUD/Eurofins/F2 Labs own testing+assessment",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Charitable solicitation registration",
+   "context": "STATE.md General 01:08",
+   "kill_reason": "Harbor Compliance acquired Labyrinth, >60% share, 38+ states",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "TX TRAIGA SMB seat",
+   "context": "STATE.md General 01:08",
+   "kill_reason": "AG-only enforcement, 60-day cure, no private right of action, no record duty",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "School radon testing program",
+   "context": "STATE.md Parked \u2014 do not regenerate as new",
+   "kill_reason": "Iowa HF 2412 deadline Jul 1 2027; kits $15-20 commodities; states train staff free",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Ag spray-drone Part 137 compliance records",
+   "context": "STATE.md Parked \u2014 do not regenerate as new",
+   "kill_reason": "Rantizo + free DJI SmartFarm; per-acre prices fell 38%",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "CRA Technical-File Custody",
+   "context": "STATE.md Parked \u2014 do not regenerate as new",
+   "kill_reason": "Crowd speed (Finite State/Anchore/FOSSA); needs one vertical slice",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "Agent-payment dispute & authorization evidence program for community banks",
+   "context": "STATE.md Parked \u2014 do not regenerate as new",
+   "kill_reason": "Forcing is exam pressure without dated mandate",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "RCFE compliance file-of-record",
+   "context": "STATE.md Parked \u2014 do not regenerate as new",
+   "kill_reason": "Decider: 20-call WTP test; kill if <3 prepay $149/mo",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  },
+  {
+   "name": "AI-submission integrity layer for public records/comments (SB 1159)",
+   "context": "STATE.md Parked \u2014 do not regenerate as new",
+   "kill_reason": "Demand 3 weeks old; JustFOIA/Granicus likely bundle detection",
+   "source": "STATE.md/LOOP_BRIEF.md"
+  }
+ ]
+}

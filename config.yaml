@@ -1,0 +1,64 @@
+# Idea-generation pipeline — config
+# $50M+ is NOT a kill gate (Akil 2026-11-11). The $3M/yr floor below is the
+# LOOP_BRIEF hard filter; size beyond that is recorded as a ranking signal.
+gates:
+  tam_floor_usd: 3000000
+  tam_floor_is_kill: true
+  start_capital_test_usd: 5000
+  start_capital_revenue_usd: 25000
+  require_named_payer: true
+  require_named_incumbent_check: true
+  require_backtestable_validation: true
+
+killed_list_path: data/killed.json
+
+dedup:
+  embedding_cosine_threshold: 0.95
+  # No embedding model is bundled. Local default is TF-IDF cosine (see dedup.py);
+  # plug a real embedder in via the `embedder` hook to use the 0.95 threshold
+  # on true embeddings.
+  near_duplicate_jaccard: 0.70
+  killed_jaccard: 0.55
+
+map_elites:
+  mechanism_axis:
+    - record_custody_seat
+    - evidence_audit_file
+    - compliance_filing_seat
+    - forecast_prediction
+    - sensor_alert
+    - transaction_marketplace
+    - registry_attestation
+    - concierge_service
+  payer_decision_axis:
+    - avoid_fine_penalty
+    - pass_audit
+    - win_keep_contract
+    - reduce_cost
+    - capture_revenue
+    - meet_deadline_mandate
+    - defend_claim_dispute
+    - hire_retain
+
+sampler:
+  sessions_default: 5
+  temperature_tier1: 0.7
+  temperature_tier2_min: 1.0
+  temperature_tier2_max: 1.3
+  vs_responses: 5
+  vs_novelty_p: 0.10
+  elo_rounds: 3
+  elo_k: 32
+  elo_start: 1500
+
+backends:
+  # stub: deterministic combinatorial generator, no LLM, runs offline.
+  # openai / anthropic: commercial APIs, key from env (OPENAI_API_KEY /
+  # ANTHROPIC_API_KEY) — Tier 1. local: OpenAI-compatible endpoint
+  # (OPENAI_BASE_URL) serving an open-weight model — Tier 2.
+  default: stub
+
+verification:
+  patent_rag: not_configured
+  unit_economics: stub_model
+  prepay_test: tracker_only

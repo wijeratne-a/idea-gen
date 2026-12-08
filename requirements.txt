@@ -1,0 +1,3 @@
+# stdlib only — no third-party dependencies.
+# Optional, only for Tier 1/2 LLM backends (not required to run):
+#   openai / anthropic keys come from env; calls use urllib (stdlib).
